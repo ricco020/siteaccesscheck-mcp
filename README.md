@@ -5,7 +5,7 @@ Hosted MCP server that runs an automated WCAG 2.2 accessibility scan of any publ
 - **Endpoint:** `https://siteaccesscheck.com/mcp`
 - **Transport:** Streamable HTTP (stateless)
 - **Official MCP Registry id:** `com.siteaccesscheck/a11y-scan`
-- **Homepage:** https://siteaccesscheck.com/
+- **Homepage:** [siteaccesscheck.com](https://siteaccesscheck.com/) (same scanner in the browser, no sign-up)
 
 This repository documents the hosted endpoint. There is nothing to install or run locally.
 
