@@ -45,6 +45,25 @@ claude mcp add --transport http siteaccesscheck https://siteaccesscheck.com/mcp
 }
 ```
 
+## Example result (measured 7 December 2026)
+
+Scan of the W3C WAI "BAD" demo page (`https://www.w3.org/WAI/demos/bad/before/home.html`) with axe-core 4.14.1, as returned by `scan_accessibility` on the free tier:
+
+| Rule | Impact | Failing elements |
+| --- | --- | --- |
+| `image-alt` | critical | 33 |
+| `select-name` | critical | 1 |
+| `link-name` | serious | 7 |
+| `color-contrast` | serious | 2 |
+| `target-size` | serious | 2 |
+| `html-has-lang` | serious | 1 |
+
+The free tier stops at rule, impact and count. The paid report adds, for each failing element, its CSS selector, the HTML snippet and the suggested fix.
+
+## Blocked pages
+
+Many large sites answer headless browsers with a bot challenge (Cloudflare "Just a moment", "Attention Required", HTTP 403). Scanning that page instead of the real one gives a meaningless "0 violations". The server detects it (HTTP status, challenge title, or a near-empty DOM with no real text) and returns an error instead of a result. Small but real pages, such as `https://example.com/`, are scanned normally.
+
 ## Limits and pricing
 
 - Free: 10 scans per day per IP, no sign-up. Returns the violated rules and their counts.
