@@ -60,6 +60,17 @@ Scan of the W3C WAI "BAD" demo page (`https://www.w3.org/WAI/demos/bad/before/ho
 
 The free tier stops at rule, impact and count. The paid report adds, for each failing element, its CSS selector, the HTML snippet and the suggested fix.
 
+## In CI (GitHub Actions)
+
+The same scan runs as a GitHub Action that fails the job above a chosen impact and writes the failed rules to the job summary: [ricco020/wcag-scan-action](https://github.com/ricco020/wcag-scan-action).
+
+```yaml
+- uses: ricco020/wcag-scan-action@v1
+  with:
+    url: https://www.example.com/
+    fail-on: serious
+```
+
 ## Blocked pages
 
 Many large sites answer headless browsers with a bot challenge (Cloudflare "Just a moment", "Attention Required", HTTP 403). Scanning that page instead of the real one gives a meaningless "0 violations". The server detects it (HTTP status, challenge title, or a near-empty DOM with no real text) and returns an error instead of a result. Small but real pages, such as `https://example.com/`, are scanned normally.
